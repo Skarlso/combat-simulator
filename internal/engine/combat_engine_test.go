@@ -607,7 +607,10 @@ func TestDeathMoveAvoidDeath(t *testing.T) {
 
 	ce.resolveDeathMoves(state)
 	if len(state.ActionHistory) != 1 {
-		t.Errorf("death move recorded %d times, want 1", len(state.ActionHistory))
+		t.Fatalf("death move recorded %d times, want 1", len(state.ActionHistory))
+	}
+	if got := state.ActionHistory[0].FeatureName; got != "Avoid Death" {
+		t.Errorf("death move logged as %q, want Avoid Death", got)
 	}
 }
 
@@ -638,6 +641,9 @@ func TestDeathMoveRiskItAll(t *testing.T) {
 			if player.HP != c.wantHP || player.Stress != c.wantStress {
 				t.Errorf("HP / Stress = %d / %d, want %d / %d", player.HP, player.Stress, c.wantHP, c.wantStress)
 			}
+			if got := state.ActionHistory[len(state.ActionHistory)-1].FeatureName; got != "Risk It All" {
+				t.Errorf("death move logged as %q, want Risk It All", got)
+			}
 		})
 	}
 }
@@ -658,8 +664,8 @@ func TestDeathMoveBlazeOfGlory(t *testing.T) {
 		t.Error("the final action should hit automatically and finish the ogre")
 	}
 	last := state.ActionHistory[len(state.ActionHistory)-1]
-	if last.ActionType != models.ActionDeathMove || !last.IsCritical {
-		t.Errorf("last action = %v critical=%v, want a critical Death Move", last.ActionType, last.IsCritical)
+	if last.ActionType != models.ActionDeathMove || last.FeatureName != "Blaze of Glory" || !last.IsCritical {
+		t.Errorf("last action = %v %q critical=%v, want a critical Blaze of Glory", last.ActionType, last.FeatureName, last.IsCritical)
 	}
 }
 

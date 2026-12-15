@@ -54,7 +54,7 @@ func (h *HelpDialog) Render() app.UI {
 					helpItem("Adversaries", "Add a couple of adversaries. Every adversary from the SRD 2.0 is in the Library, with filters for tier and type. Edit one you added to re-skin it, or build a completely new one with + Custom."),
 					helpItem("Settings", "Set the number of fights, and how aggressive each side should be with Hope, Fear and features: greedy, conservative, desperate or random."),
 					helpItem("Run", "Hit Run. Every battle is a new one and resets everything, so there is no need for rests in between."),
-					helpItem("Results", "See how often each side won, then go through single fights in the Combat Log. It can show only the fights the players won, or only the ones the enemies won."),
+					helpItem("Results", "See how often each side won, then go through single fights in the Combat Log. It can show only the fights the players won, only the ones the enemies won, or only the ones where a PC made a certain death move."),
 				),
 
 				app.H3().Text("The Combat Log"),

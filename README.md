@@ -69,6 +69,8 @@ Every action declares its source:
 
 Passive features and other actions are listed before the action row. Things like, player activated Unstoppable.
 
+The log can be filtered by who won the fight and by the death moves made in it: Avoid Death, Risk It All or Blaze of Glory.
+
 ## What has been parsed and modelled (so far)
 
 ### Rules
