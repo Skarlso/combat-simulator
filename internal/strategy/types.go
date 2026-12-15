@@ -49,3 +49,17 @@ const (
 	DeathMoveRiskItAll    DeathMove = "risk_it_all"    // Roll Duality Dice to stay up or die
 	DeathMoveBlazeOfGlory DeathMove = "blaze_of_glory" // One final critical action, then die
 )
+
+// Name is the move's name as the SRD prints it, which is also how the combat log names it
+func (m DeathMove) Name() string {
+	switch m {
+	case DeathMoveAvoidDeath:
+		return "Avoid Death"
+	case DeathMoveRiskItAll:
+		return "Risk It All"
+	case DeathMoveBlazeOfGlory:
+		return "Blaze of Glory"
+	default:
+		return string(m)
+	}
+}

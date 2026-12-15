@@ -256,7 +256,7 @@ func (ce *CombatEngine) resolveDeathMoves(state *models.CombatState) {
 			ce.blazeOfGlory(pc, state)
 		default:
 			pc.Fallen = true
-			state.RecordAction(models.ActionParams{Actor: pc, ActionType: models.ActionDeathMove, Result: "Avoid Death: unconscious"})
+			state.RecordAction(models.ActionParams{Actor: pc, ActionType: models.ActionDeathMove, FeatureName: strategy.DeathMoveAvoidDeath.Name(), Result: "Unconscious"})
 		}
 	}
 }
@@ -265,30 +265,31 @@ func (ce *CombatEngine) resolveDeathMoves(state *models.CombatState) {
 func (ce *CombatEngine) riskItAll(pc *models.Combatant, state *models.CombatState) {
 	roll := ce.dice.RollDuality(0, 0)
 
-	result := "Risk It All: dies"
+	result := "Dies"
 	switch {
 	case roll.IsCritical:
 		pc.IsDefeated = false
 		pc.HP = pc.HPMax
 		pc.ClearStress(pc.Stress)
-		result = "Risk It All: clears all Hit Points and Stress"
+		result = "Clears all Hit Points and Stress"
 	case roll.Result == models.ResultHope:
 		// The Hope Die value is split between Hit Points and Stress, Hit Points first
 		healed := min(roll.HopeDie, pc.HPMax)
 		pc.IsDefeated = false
 		pc.HP = healed
 		pc.ClearStress(roll.HopeDie - healed)
-		result = fmt.Sprintf("Risk It All: stays up, clears %d", roll.HopeDie)
+		result = fmt.Sprintf("Stays up, clears %d", roll.HopeDie)
 	default:
 		pc.Fallen = true
 	}
 
 	state.RecordAction(models.ActionParams{
-		Actor:      pc,
-		ActionType: models.ActionDeathMove,
-		Result:     result,
-		HopeDie:    roll.HopeDie,
-		FearDie:    roll.FearDie,
+		Actor:       pc,
+		ActionType:  models.ActionDeathMove,
+		FeatureName: strategy.DeathMoveRiskItAll.Name(),
+		Result:      result,
+		HopeDie:     roll.HopeDie,
+		FearDie:     roll.FearDie,
 	})
 }
 
@@ -303,7 +304,7 @@ func (ce *CombatEngine) blazeOfGlory(pc *models.Combatant, state *models.CombatS
 		}
 	}
 	if target == nil {
-		state.RecordAction(models.ActionParams{Actor: pc, ActionType: models.ActionDeathMove, Result: "Blaze of Glory"})
+		state.RecordAction(models.ActionParams{Actor: pc, ActionType: models.ActionDeathMove, FeatureName: strategy.DeathMoveBlazeOfGlory.Name(), Result: "No adversary left to strike"})
 		return
 	}
 
@@ -318,7 +319,8 @@ func (ce *CombatEngine) blazeOfGlory(pc *models.Combatant, state *models.CombatS
 		Actor:           pc,
 		ActionType:      models.ActionDeathMove,
 		Target:          target,
-		Result:          "Blaze of Glory",
+		FeatureName:     strategy.DeathMoveBlazeOfGlory.Name(),
+		Result:          "Final critical attack",
 		DamageRoll:      attack.DamageRoll,
 		ProcessedDamage: attack.ProcessedDamage,
 		DamageDice:      attack.DamageDice,

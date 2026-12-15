@@ -865,6 +865,7 @@ button, input, select, textarea {
 .outcome-player-win { color: var(--series-players); font-weight: 600; }
 .outcome-enemy-win { color: var(--series-enemies); font-weight: 600; }
 .outcome-draw { color: var(--text-muted); font-weight: 600; }
+.log-death-moves { color: var(--danger); font-weight: 600; }
 
 .log-table {
   overflow: auto;
@@ -903,6 +904,7 @@ button, input, select, textarea {
 
 .log-row-critical { background: var(--hope-soft); box-shadow: inset 3px 0 0 var(--hope); }
 .log-row-feature { background: var(--fear-soft); box-shadow: inset 3px 0 0 var(--fear); }
+.log-row-death-move { background: var(--danger-soft); box-shadow: inset 3px 0 0 var(--danger); }
 
 .log-col-turn { white-space: nowrap; }
 .log-col-pools .log-state { white-space: normal; }
